@@ -21,6 +21,8 @@ def validate(line: str) -> None:
     assert "\n" not in line, "the entry must be a single line"
     assert 1 <= len(line) <= 160, "the gate allows 1 to 160 characters"
     assert line.strip() == line and line, "no padding, no empty entry"
+    # Plain spoken English only: no dash punctuation, no curly quotes.
+    assert all(ord(ch) < 128 for ch in line), "plain ASCII, as blurted"
     # The caught sleeper denies it before anything else.
     assert line.startswith("Sorry, I wasn't asleep."), "denial first"
     # The snore acts on its own, in meeting language.
